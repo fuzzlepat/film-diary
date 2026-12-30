@@ -137,3 +137,75 @@ footer img { display: block; object-fit: contain; }
   input, select, textarea { font-size: 16px; }
   .icon { min-width: 44px; min-height: 44px; }
 }
+
+
+/* Green terminal theme */
+:root {
+  --bg: #020704;
+  --panel: #07130d;
+  --line: #244835;
+  --text: #e8f7ed;
+  --muted: #a0b9a9;
+  --accent: #70ffa0;
+  --ink: #021107;
+  --surface: #0a1a11;
+  --surface-active: #123020;
+  --field: #050e09;
+  --terminal: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+body { background: radial-gradient(ellipse at 75% 0%, #0d2417 0, transparent 40rem), var(--bg); }
+.top, .top nav { background: #030b06; }
+.top { border-bottom-color: #376247; }
+.brand { font-family: var(--terminal); letter-spacing: -.06em; }
+.brand svg { filter: drop-shadow(0 0 7px #70ffa055); }
+nav button, .eyebrow, .rating { font-family: var(--terminal); }
+nav button:hover, nav button[aria-current] { color: var(--accent); background: var(--surface-active); }
+
+.intro, .film-hero { position: relative; isolation: isolate; overflow: hidden; }
+.intro::before, .film-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 45%;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 15px, #70ffa01a 15px 16px, transparent 16px 27px),
+    repeating-linear-gradient(0deg, #02070400 0 8px, #02070450 8px 11px);
+  mask-image: radial-gradient(ellipse at 82% 18%, #000 0, transparent 72%);
+}
+.intro::after {
+  content: "0 1 0 0 1 1 0 1 0 0\A 1 0 1 1 0 0 1 0\A 0 1 0 1 1 0 0 1 0\A 1 1 0 0 1 0 1 1 0 0";
+  position: absolute;
+  z-index: -1;
+  inset: .4rem 1rem auto auto;
+  direction: ltr;
+  writing-mode: vertical-rl;
+  white-space: pre;
+  color: #70ffa0;
+  opacity: .31;
+  font: .67rem/1.65 var(--terminal);
+  pointer-events: none;
+  mask-image: linear-gradient(#000 12%, transparent 92%);
+}
+h1 { font-family: var(--terminal); font-weight: 750; letter-spacing: -.09em; }
+.welcome h1 { font-size: clamp(2.6rem, 6vw, 4.9rem); }
+.welcome em { font-family: inherit; font-style: normal; font-weight: inherit; text-shadow: 0 0 24px #70ffa045; }
+.panel, .row, .empty, .film-card, .film-hero { border-radius: .55rem; }
+.auth-panel { box-shadow: inset 0 1px #70ffa02b, 0 14px 40px #0005; }
+.primary { box-shadow: 0 0 16px #70ffa02e; }
+.primary:hover { background: #a2ffbd; }
+.subtle, .icon, .list-art { background: var(--surface); }
+.subtle:hover, .icon:hover { background: var(--surface-active); }
+input, textarea, select, .searchbox { background: var(--field); border-color: var(--line); }
+.searchbox input { background: none; }
+.thumb, .hero-poster, .card-poster { background: linear-gradient(150deg, #193c26, var(--panel)); }
+.rating { color: var(--accent); }
+.notice { border-color: #386e4d; background: #102719; }
+.error { border-color: #78404d; background: #352129; }
+dialog::backdrop { background: #020704d9; }
+
+@media (max-width: 680px) {
+  .intro::after { opacity: .20; }
+  .welcome h1 { font-size: clamp(2.25rem, 8.5vw, 3.8rem); }
+}
